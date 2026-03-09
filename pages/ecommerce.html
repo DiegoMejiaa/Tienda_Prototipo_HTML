@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Online - Lienzo Vestible</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- E-Commerce Header -->
+    <header class="ecommerce-header">
+        <div class="ecommerce-logo">
+            <div style="font-size: 36px;">👔</div>
+            <h1>Lienzo Vestible</h1>
+        </div>
+        <nav class="ecommerce-nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="ecommerce-actions">
+            <button class="header-btn" onclick="showToast('Función de búsqueda', 'info')">
+                <span>🔍</span>
+            </button>
+            <button class="header-btn" onclick="showToast('Carrito de compras', 'info')">
+                <span>🛒</span>
+                <span class="badge" id="cartCount">0</span>
+            </button>
+            <a href="../index.html" class="btn btn-primary btn-sm">
+                <span>🔐</span>
+                Acceder
+            </a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <h2>Nueva Colección 2026</h2>
+        <p>Descubre las últimas tendencias en moda</p>
+        <a href="#catalogo" class="btn-white">Ver Catálogo</a>
+    </section>
+    
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="catalogo">
+        <div class="section-title">
+            <h3>Nuestros Productos</h3>
+            <p>Encuentra lo mejor en ropa y accesorios</p>
+        </div>
+        
+        <!-- Filters -->
+        <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap;">
+            <button class="catalog-filter category-btn active" data-category="todos">Todos</button>
+            <button class="catalog-filter category-btn" data-category="Camisas">Camisas</button>
+            <button class="catalog-filter category-btn" data-category="Pantalones">Pantalones</button>
+            <button class="catalog-filter category-btn" data-category="Vestidos">Vestidos</button>
+            <button class="catalog-filter category-btn" data-category="Blusas">Blusas</button>
+            <button class="catalog-filter category-btn" data-category="Chaquetas">Chaquetas</button>
+        </div>
+        
+        <!-- Catalog Grid -->
+        <div class="catalog-grid" id="catalogGrid">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section style="background: var(--light); padding: 60px 30px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-title">
+                <h3>¿Por qué elegirnos?</h3>
+                <p>Te ofrecemos la mejor experiencia de compra</p>
+            </div>
+            
+            <div class="grid-4">
+                <div class="card" style="text-align: center; padding: 40px 24px;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">🚚</div>
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Envío Rápido</h4>
+                    <p style="color: var(--gray); font-size: 14px;">Entrega en 24-48 horas en Tegucigalpa</p>
+                </div>
+                
+                <div class="card" style="text-align: center; padding: 40px 24px;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">🔄</div>
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Cambios Gratis</h4>
+                    <p style="color: var(--gray); font-size: 14px;">30 días para cambios sin costo</p>
+                </div>
+                
+                <div class="card" style="text-align: center; padding: 40px 24px;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Pago Seguro</h4>
+                    <p style="color: var(--gray); font-size: 14px;">Tus datos siempre protegidos</p>
+                </div>
+                
+                <div class="card" style="text-align: center; padding: 40px 24px;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+                    <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Soporte WhatsApp</h4>
+                    <p style="color: var(--gray); font-size: 14px;">Atención personalizada vía chat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/50400000000" target="_blank" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; box-shadow: var(--shadow-lg); z-index: 1000; text-decoration: none; transition: var(--transition);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        💬
+    </a>
+    
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 60px 30px 30px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="grid-4">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                        <div style="font-size: 36px;">👔</div>
+                        <h3 style="font-size: 20px; font-weight: 700;">Lienzo Vestible</h3>
+                    </div>
+                    <p style="color: var(--gray); font-size: 14px; line-height: 1.6;">
+                        Tu tienda de moda favorita en Honduras. Ofrecemos las mejores marcas y últimas tendencias.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 20px;">Enlaces Rápidos</h4>
+                    <ul style="list-style: none; font-size: 14px; color: var(--gray); line-height: 2;">
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Inicio</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Catálogo</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Ofertas</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 20px;">Atención al Cliente</h4>
+                    <ul style="list-style: none; font-size: 14px; color: var(--gray); line-height: 2;">
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Preguntas Frecuentes</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Envíos y Entregas</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Cambios y Devoluciones</a></li>
+                        <li><a href="#" style="color: var(--gray); text-decoration: none;">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 20px;">Contacto</h4>
+                    <ul style="list-style: none; font-size: 14px; color: var(--gray); line-height: 2;">
+                        <li>📍 Tegucigalpa, Honduras</li>
+                        <li>📞 +504 2777-0000</li>
+                        <li>✉️ info@lienzovestible.hn</li>
+                        <li>🕐 Lun-Sáb: 9am - 7pm</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 30px; text-align: center; font-size: 14px; color: var(--gray);">
+                <p>&copy; 2026 Lienzo Vestible. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../js/app.js"></script>
+</body>
+</html>

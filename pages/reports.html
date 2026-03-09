@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Lienzo Vestible</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div style="font-size: 36px;">👔</div>
+                <div>
+                    <h2>Lienzo Vestible</h2>
+                    <span>Sistema de Facturación</span>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <h4>Administrador</h4>
+                    <p>admin@lienzo.com</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section">Principal</div>
+                <a href="dashboard.html" class="nav-item">
+                    <span>📊</span>
+                    Dashboard
+                </a>
+                <a href="pos.html" class="nav-item">
+                    <span>🛒</span>
+                    Punto de Venta
+                </a>
+                
+                <div class="nav-section">Gestión</div>
+                <a href="inventory.html" class="nav-item">
+                    <span>📦</span>
+                    Inventario
+                </a>
+                <a href="invoicing.html" class="nav-item">
+                    <span>🧾</span>
+                    Facturación SAR
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>👥</span>
+                    Usuarios
+                </a>
+                <a href="branches.html" class="nav-item">
+                    <span>🏪</span>
+                    Sucursales
+                </a>
+                
+                <div class="nav-section">Reportes</div>
+                <a href="reports.html" class="nav-item active">
+                    <span>📈</span>
+                    Reportes
+                </a>
+                
+                <div class="nav-section">Tienda Online</div>
+                <a href="ecommerce.html" class="nav-item">
+                    <span>🌐</span>
+                    E-Commerce
+                </a>
+                
+                <div class="nav-section">Sistema</div>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <span>🚪</span>
+                    Cerrar Sesión
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">☰</button>
+                    <h2 style="font-size: 20px; font-weight: 600;">Reportes y Estadísticas</h2>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary btn-sm" id="exportPdfBtn">
+                        <span>📄</span>
+                        Exportar PDF
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="exportExcelBtn">
+                        <span>📊</span>
+                        Exportar Excel
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="ventas">Ventas</button>
+                    <button class="tab-btn" data-tab="productos">Productos</button>
+                    <button class="tab-btn" data-tab="cajeros">Por Cajero</button>
+                    <button class="tab-btn" data-tab="financiero">Financiero</button>
+                </div>
+                
+                <!-- Ventas Tab -->
+                <div class="tab-content active" id="ventas">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Ventas por Período</h3>
+                                <div class="filter-group">
+                                    <select class="form-input" style="padding: 8px 12px; font-size: 13px;">
+                                        <option>Últimos 7 días</option>
+                                        <option>Último mes</option>
+                                        <option>Último trimestre</option>
+                                        <option>Este año</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <span style="font-size: 64px;">📈</span>
+                                    <p>Gráfica de ventas por período</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Ventas por Sucursal</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <span style="font-size: 64px;">🏪</span>
+                                    <p>Comparativo de sucursales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3>Resumen de Ventas</h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Transacciones</th>
+                                        <th>Subtotal</th>
+                                        <th>ISV</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>09/03/2026</td>
+                                        <td>24</td>
+                                        <td>L 10,826.09</td>
+                                        <td>L 1,623.91</td>
+                                        <td><strong>L 12,450.00</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>08/03/2026</td>
+                                        <td>31</td>
+                                        <td>L 9,565.22</td>
+                                        <td>L 1,434.78</td>
+                                        <td><strong>L 11,000.00</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>07/03/2026</td>
+                                        <td>28</td>
+                                        <td>L 11,304.35</td>
+                                        <td>L 1,695.65</td>
+                                        <td><strong>L 13,000.00</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>06/03/2026</td>
+                                        <td>19</td>
+                                        <td>L 8,695.65</td>
+                                        <td>L 1,304.35</td>
+                                        <td><strong>L 10,000.00</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Productos Tab -->
+                <div class="tab-content" id="productos">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Productos Más Vendidos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <span style="font-size: 64px;">🏆</span>
+                                    <p>Top productos por volumen</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Productos por Categoría</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <span style="font-size: 64px;">📊</span>
+                                    <p>Distribución por categoría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3>Rendimiento de Productos</h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Unidades Vendidas</th>
+                                        <th>Ingresos</th>
+                                        <th>Rotación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Camisa Formal Blanca</td>
+                                        <td>45</td>
+                                        <td>L 40,455.00</td>
+                                        <td><span class="badge-status badge-success">Alta</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pantalón Negro Slim</td>
+                                        <td>38</td>
+                                        <td>L 49,362.00</td>
+                                        <td><span class="badge-status badge-success">Alta</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vestido Rojo Elegante</td>
+                                        <td>22</td>
+                                        <td>L 54,978.00</td>
+                                        <td><span class="badge-status badge-warning">Media</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Blusa Floral</td>
+                                        <td>56</td>
+                                        <td>L 39,144.00</td>
+                                        <td><span class="badge-status badge-success">Alta</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Por Cajero Tab -->
+                <div class="tab-content" id="cajeros">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Rendimiento por Cajero</h3>
+                            <div class="filter-group">
+                                <label>Período:</label>
+                                <select class="form-input" style="padding: 8px 12px; font-size: 13px;">
+                                    <option>Este mes</option>
+                                    <option>Mes pasado</option>
+                                    <option>Este año</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cajero</th>
+                                        <th>Ventas</th>
+                                        <th>Transacciones</th>
+                                        <th>Ticket Promedio</th>
+                                        <th>Descuentos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 12px;">
+                                                <div class="user-avatar" style="width: 36px; height: 36px; font-size: 14px;">J</div>
+                                                <span>Juan Pérez</span>
+                                            </div>
+                                        </td>
+                                        <td>L 89,450.00</td>
+                                        <td>78</td>
+                                        <td>L 1,146.79</td>
+                                        <td>L 2,340.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 12px;">
+                                                <div class="user-avatar" style="width: 36px; height: 36px; font-size: 14px;">A</div>
+                                                <span>Ana Ruiz</span>
+                                            </div>
+                                        </td>
+                                        <td>L 76,230.00</td>
+                                        <td>65</td>
+                                        <td>L 1,172.77</td>
+                                        <td>L 1,890.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 12px;">
+                                                <div class="user-avatar" style="width: 36px; height: 36px; font-size: 14px;">C</div>
+                                                <span>Carlos López</span>
+                                            </div>
+                                        </td>
+                                        <td>L 45,670.00</td>
+                                        <td>42</td>
+                                        <td>L 1,087.38</td>
+                                        <td>L 890.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3>Cortes de Caja</h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Cajero</th>
+                                        <th>Apertura</th>
+                                        <th>Cierre</th>
+                                        <th>Diferencia</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>09/03/2026</td>
+                                        <td>Juan Pérez</td>
+                                        <td>L 5,000.00</td>
+                                        <td>L 17,450.00</td>
+                                        <td><span class="badge-status badge-success">L 0.00</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>08/03/2026</td>
+                                        <td>Ana Ruiz</td>
+                                        <td>L 5,000.00</td>
+                                        <td>L 16,000.00</td>
+                                        <td><span class="badge-status badge-success">L 0.00</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>07/03/2026</td>
+                                        <td>Juan Pérez</td>
+                                        <td>L 5,000.00</td>
+                                        <td>L 18,000.00</td>
+                                        <td><span class="badge-status badge-danger">-L 50.00</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Financiero Tab -->
+                <div class="tab-content" id="financiero">
+                    <div class="stats-grid" style="margin-bottom: 24px;">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <span>💰</span>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Ingresos del Mes</h4>
+                                <p>L 245,890.00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <span>📈</span>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Ganancia Bruta</h4>
+                                <p>L 98,356.00</p>
+                                <span class="positive">40% margen</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <span>💳</span>
+                            </div>
+                            <div class="stat-info">
+                                <h4>ISV Recaudado</h4>
+                                <p>L 36,883.50</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <span>🏷️</span>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Descuentos</h4>
+                                <p>L 5,120.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Estado de Resultados</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="max-width: 600px; margin: 0 auto;">
+                                <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--gray-light);">
+                                    <span>Ventas Totales</span>
+                                    <span style="font-weight: 600;">L 245,890.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--gray-light);">
+                                    <span>Costo de Ventas</span>
+                                    <span style="font-weight: 600;">-L 147,534.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 2px solid var(--dark);">
+                                    <span style="font-weight: 600;">GANANCIA BRUTA</span>
+                                    <span style="font-weight: 700; color: var(--success);">L 98,356.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--gray-light);">
+                                    <span>Gastos Operativos</span>
+                                    <span style="font-weight: 600;">-L 35,000.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 2px solid var(--dark);">
+                                    <span style="font-weight: 600;">GANANCIA NETA</span>
+                                    <span style="font-weight: 700; color: var(--primary); font-size: 20px;">L 63,356.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../js/app.js"></script>
+</body>
+</html>

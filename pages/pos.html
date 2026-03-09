@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta - Lienzo Vestible</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div style="font-size: 36px;">👔</div>
+                <div>
+                    <h2>Lienzo Vestible</h2>
+                    <span>Sistema de Facturación</span>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <h4>Administrador</h4>
+                    <p>admin@lienzo.com</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section">Principal</div>
+                <a href="dashboard.html" class="nav-item">
+                    <span>📊</span>
+                    Dashboard
+                </a>
+                <a href="pos.html" class="nav-item active">
+                    <span>🛒</span>
+                    Punto de Venta
+                </a>
+                
+                <div class="nav-section">Gestión</div>
+                <a href="inventory.html" class="nav-item">
+                    <span>📦</span>
+                    Inventario
+                </a>
+                <a href="invoicing.html" class="nav-item">
+                    <span>🧾</span>
+                    Facturación SAR
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>👥</span>
+                    Usuarios
+                </a>
+                <a href="branches.html" class="nav-item">
+                    <span>🏪</span>
+                    Sucursales
+                </a>
+                
+                <div class="nav-section">Reportes</div>
+                <a href="reports.html" class="nav-item">
+                    <span>📈</span>
+                    Reportes
+                </a>
+                
+                <div class="nav-section">Tienda Online</div>
+                <a href="ecommerce.html" class="nav-item">
+                    <span>🌐</span>
+                    E-Commerce
+                </a>
+                
+                <div class="nav-section">Sistema</div>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <span>🚪</span>
+                    Cerrar Sesión
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">☰</button>
+                    <h2 style="font-size: 20px; font-weight: 600;">Punto de Venta</h2>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="applyDiscount">
+                        <span>🏷️</span>
+                    </button>
+                    <button class="header-btn" id="notificationsBtn">
+                        <span>🔔</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="content" style="padding: 20px;">
+                <div class="pos-container">
+                    <!-- Products Section -->
+                    <div class="pos-products">
+                        <!-- Categories -->
+                        <div class="pos-categories">
+                            <button class="category-btn active" data-category="todos">Todos</button>
+                            <button class="category-btn" data-category="Camisas">Camisas</button>
+                            <button class="category-btn" data-category="Pantalones">Pantalones</button>
+                            <button class="category-btn" data-category="Vestidos">Vestidos</button>
+                            <button class="category-btn" data-category="Blusas">Blusas</button>
+                            <button class="category-btn" data-category="Chaquetas">Chaquetas</button>
+                            <button class="category-btn" data-category="Suéteres">Suéteres</button>
+                        </div>
+                        
+                        <!-- Search -->
+                        <div class="search-box" style="margin-bottom: 20px;">
+                            <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%);">🔍</span>
+                            <input type="text" placeholder="Buscar producto..." style="width: 100%;">
+                        </div>
+                        
+                        <!-- Products Grid -->
+                        <div class="products-grid" id="productsGrid">
+                            <!-- Products rendered by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Section -->
+                    <div class="pos-cart">
+                        <div class="cart-header">
+                            <h3>
+                                <span>🛒</span>
+                                Carrito de Compra
+                            </h3>
+                        </div>
+                        
+                        <div class="cart-items" id="cartItems">
+                            <!-- Cart items rendered by JS -->
+                        </div>
+                        
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="cartSubtotal">L 0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>ISV (15%):</span>
+                                <span id="cartISV">L 0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>TOTAL:</span>
+                                <span id="cartTotal">L 0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-actions">
+                            <button class="btn btn-primary btn-lg" id="checkoutBtn">
+                                <span>💳</span>
+                                Procesar Pago
+                            </button>
+                            <button class="btn btn-secondary" id="cancelSale">
+                                <span>❌</span>
+                                Cancelar Venta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../js/app.js"></script>
+</body>
+</html>
